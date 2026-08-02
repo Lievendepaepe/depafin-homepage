@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handleiding — depaFIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--surface:#111820;--surface2:#161e2a;--surface3:#1a2535;
+  --border:#1e2d3d;--border2:#243040;
+  --gold:#c8a96e;--gold-dim:#8a6f42;
+  --cyan:#00e5c0;--cyan-dim:#00b89a;--cyan-faint:rgba(0,229,192,0.08);
+  --green:#2ecc8a;--red:#e05c5c;--amber:#f0a500;--purple:#a78bfa;--blue:#4a9eff;
+  --text:#c8d0dc;--muted:#7a8699;--white:#f0f3fa;
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'DM Mono',monospace;
+  --sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(13,17,23,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--mono);font-size:1rem;color:var(--cyan);letter-spacing:0.06em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-logo img{height:22px;width:auto;display:block}
+.nav-logo span{color:var(--muted)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{font-size:0.78rem;color:var(--muted);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-c{background:var(--cyan);color:var(--bg);padding:7px 16px;border-radius:3px;font-weight:600;font-size:0.78rem}
+
+/* ── LAYOUT ── */
+.wrap{display:flex;max-width:1400px;margin:0 auto;padding-top:64px}
+.side{width:250px;flex-shrink:0;padding:40px 20px 40px 40px;position:sticky;top:64px;align-self:flex-start;height:calc(100vh - 64px);overflow-y:auto}
+.side-label{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.side a{display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:4px;border-left:2px solid transparent;margin-bottom:1px;transition:color .15s,background .15s}
+.side a:hover{color:var(--text);background:var(--surface2)}
+.side a .n{font-family:var(--mono);font-size:0.62rem;color:var(--border2);width:16px;flex-shrink:0}
+.side a.power::after{content:'POWER';font-family:var(--mono);font-size:0.5rem;letter-spacing:0.08em;color:var(--green);border:1px solid var(--green);border-radius:2px;padding:1px 4px;margin-left:auto}
+.main{flex:1;min-width:0;padding:40px 40px 100px}
+
+/* ── HERO ── */
+.hero{padding:60px 0 50px;max-width:900px}
+.eyebrow{font-family:var(--mono);font-size:0.68rem;color:var(--cyan);letter-spacing:0.22em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--cyan-dim);display:inline-block}
+h1{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.12;color:var(--white);margin-bottom:18px;font-weight:400}
+h1 em{font-style:italic;color:var(--cyan)}
+.hero-sub{font-size:0.98rem;color:var(--text);max-width:760px;line-height:1.75;margin-bottom:14px;font-weight:300}
+
+/* ── SECTION ── */
+section.mod{padding:56px 0;max-width:1000px;scroll-margin-top:84px}
+.sec-label{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--cyan-dim);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.badge-power{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.1em;color:var(--green);border:1px solid var(--green);border-radius:3px;padding:2px 7px;background:rgba(46,204,138,0.08)}
+.badge-free{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.1em;color:var(--cyan);border:1px solid var(--cyan-dim);border-radius:3px;padding:2px 7px;background:var(--cyan-faint)}
+h2{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.1rem);color:var(--white);font-weight:400;line-height:1.2;margin-bottom:14px}
+h2 em{font-style:italic;color:var(--cyan)}
+h3{font-family:var(--sans);font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--white);font-weight:600;margin:26px 0 12px}
+.sec-intro{font-size:0.93rem;color:var(--text);max-width:760px;line-height:1.75;margin-bottom:22px;font-weight:300}
+hr.div{border:none;border-top:1px solid var(--border);margin:0}
+
+/* ── PILLS (voordelen) ── */
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.pill{font-family:var(--mono);font-size:0.66rem;letter-spacing:0.03em;padding:5px 11px;border-radius:20px;background:var(--surface2);border:1px solid var(--border);color:var(--cyan)}
+
+/* ── STEPS ── */
+.steps{list-style:none;counter-reset:step;margin:0}
+.steps li{counter-increment:step;position:relative;padding:2px 0 14px 38px;font-size:0.87rem;color:var(--text);font-weight:300;line-height:1.6}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2);color:var(--cyan);font-family:var(--mono);font-size:0.7rem;display:flex;align-items:center;justify-content:center}
+.steps li strong{color:var(--white);font-weight:500}
+
+/* ── CALLOUT ── */
+.callout{display:flex;gap:12px;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);border-radius:4px;padding:14px 16px;margin:20px 0;font-size:0.83rem;color:var(--text);font-weight:300;line-height:1.6}
+.callout.warn{border-left-color:var(--amber)}
+.callout .ic{flex-shrink:0;font-size:1rem}
+
+/* ── SHOT PLACEHOLDER ── */
+.app-shell{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:22px 0}
+.app-topbar{background:#0b1016;border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:6px}
+.app-dot{width:10px;height:10px;border-radius:50%}
+.app-title{font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-left:8px;letter-spacing:0.06em}
+.app-title strong{color:var(--cyan)}
+.shot{aspect-ratio:16/8.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:repeating-linear-gradient(135deg,var(--surface),var(--surface) 10px,var(--surface2) 10px,var(--surface2) 20px);color:var(--muted)}
+.shot .cam{font-size:1.4rem;opacity:0.5}
+.shot .lbl{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.04em;text-align:center;max-width:80%}
+
+/* ── TOC PILLS TOP ── */
+.mod-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.mod-nav a{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;padding:7px 12px;background:var(--surface);border:1px solid var(--border);border-radius:3px;color:var(--muted);text-decoration:none;transition:color .15s,border-color .15s}
+.mod-nav a:hover{color:var(--cyan);border-color:var(--cyan-dim)}
+
+.foot{max-width:900px;padding:50px 0 20px;font-family:var(--mono);font-size:0.7rem;color:var(--muted);border-top:1px solid var(--border);margin-top:40px}
+
+/* ── DISCLAIMER ── */
+.warn-box{background:var(--surface);border:1px solid var(--amber);border-radius:6px;padding:22px 24px;margin-bottom:8px}
+.warn-label{font-family:var(--mono);font-size:0.65rem;color:var(--amber);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:10px}
+.warn-box p{margin-bottom:0;font-size:0.92rem;color:var(--text);font-weight:300;line-height:1.7}
+.copy-box{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:22px 24px;margin-top:8px}
+.copy-box p{font-size:0.85rem;color:var(--text);font-weight:300;line-height:1.7;margin-bottom:10px}
+.copy-box p:last-child{margin-bottom:0}
+.disc-p{font-size:0.87rem;color:var(--text);font-weight:300;line-height:1.75;margin-bottom:14px;max-width:760px}
+
+@media(max-width:900px){.side{display:none}.main{padding:30px 20px 80px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><img src="data:image/png;base64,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" alt="depaFIN logo">depa<span>FIN</span></a>
+  <div class="nav-links">
+    <a href="https://app.depafin.be">← Naar de app</a>
+    <a href="#hoestarten" class="nav-c">Hoe starten?</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="side">
+    <div class="side-label">Inhoud</div>
+    <a href="#hoestarten"><span class="n">00</span>Hoe starten</a>
+    <a href="#analyse"><span class="n">01</span>Analyse</a>
+    <a href="#diversificatie"><span class="n">02</span>Diversificatie</a>
+    <a href="#waardering"><span class="n">03</span>Waardering</a>
+    <a href="#marktbarometers"><span class="n">04</span>Marktbarometers</a>
+    <a href="#cashpositie"><span class="n">05</span>Cashpositie</a>
+    <a href="#eisenhower" class="power"><span class="n">06</span>Eisenhower Matrix</a>
+    <a href="#sterkzwak"><span class="n">07</span>Sterk / Zwak</a>
+    <a href="#orders"><span class="n">08</span>Orders</a>
+    <a href="#signalen"><span class="n">09</span>Signalen</a>
+    <a href="#meerwaarde" class="power"><span class="n">10</span>Meerwaardebelasting</a>
+    <a href="#fiscaleplanning" class="power"><span class="n">11</span>Fiscale Planning</a>
+    <a href="#kostenrendement" class="power"><span class="n">12</span>Kosten &amp; Rendement</a>
+    <a href="#cashflowrendement" class="power"><span class="n">13</span>Cashflow &amp; Rendement</a>
+    <a href="#abonnement" style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px"><span class="n"></span>Abonnement</a>
+    <a href="#disclaimer"><span class="n"></span>Disclaimer</a>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="eyebrow">Handleiding</div>
+      <h1>Je portefeuille, over al je brokers heen,<br>eindelijk <em>volledig</em> doorzien.</h1>
+      <p class="hero-sub">Deze gids neemt je mee door elke module van depaFIN — wat ze doet, waarom ze bestaat, en hoe je ze meteen bruikbaar maakt voor jouw portefeuille. <span class="badge-power">POWER</span>-badge = onderdeel van het betaalde plan. Veel is gratis, meteen na je eerste import.</p>
+      <div class="mod-nav">
+        <a href="#analyse">Analyse</a><a href="#diversificatie">Diversificatie</a><a href="#waardering">Waardering</a>
+        <a href="#marktbarometers">Marktbarometers</a><a href="#cashpositie">Cashpositie</a><a href="#eisenhower">Eisenhower</a>
+        <a href="#sterkzwak">Sterk/Zwak</a><a href="#orders">Orders</a><a href="#signalen">Signalen</a>
+        <a href="#meerwaarde">Meerwaarde</a><a href="#fiscaleplanning">Fiscale Planning</a>
+        <a href="#kostenrendement">Kosten &amp; Rendement</a><a href="#cashflowrendement">Cashflow</a>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 00 — HOE STARTEN -->
+    <section class="mod" id="hoestarten">
+      <div class="sec-label">Aan de slag</div>
+      <h2>Van broker-export tot <em>volledig overzicht</em>, in drie stappen.</h2>
+      <p class="sec-intro">Je hoeft niets manueel over te typen. Kies één van de drie manieren om je portefeuille in te laden — depaFIN doet de rest: koersen ophalen, technische analyse berekenen, en grafieken (1M/3M/1Y/3Y/5Y) klaarzetten.</p>
+      <ol class="steps">
+        <li><strong>Importeer je broker-export.</strong> Bolero wordt native herkend. Andere broker? Laat het ons weten — we mappen die desgewenst toe.</li>
+        <li><strong>Of gebruik de uniforme template.</strong> Vul ticker, aantal en aankoopprijs in — optioneel aangevuld met koersdoelen, koers/winst en koers/boekwaarde voor extra precisie in de Waarderingsmodule.</li>
+        <li><strong>Of voeg posities één voor één toe</strong> rechtstreeks in de app — handig voor een snelle test of een kleine portefeuille.</li>
+      </ol>
+      <div class="callout"><span class="ic">ℹ️</span>Na import berekent depaFIN meteen MA50/MA200 en toont ze in het tabblad Analyse — geen extra actie nodig.</div>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title">Uniform Portfolio Import Template</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: voorbeeld van de import-template (kolommen ticker · aantal · aankoopprijs · koersdoel)</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 01 — ANALYSE -->
+    <section class="mod" id="analyse">
+      <div class="sec-label">Module 01 — Analyse <span class="badge-free">FREE</span></div>
+      <h2>Waardering en <em>Technische Analyse</em> in één blad.</h2>
+      <p class="sec-intro">Dit is je startpunt: elke positie toont sector, beurs, prestatie, gewicht en waarde naast het gemiddeld koersdoel van analisten — manueel ingevuld of via API — zodat je in één blik ziet wat goedkoop, fair of duur staat. Daarnaast de technische analyse en een miniatuurgrafiek van het momentum, per positie.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Koersdoel Analist</span><span class="pill">Status: Goedkoop · Fair · Duur</span><span class="pill">Live koersen</span><span class="pill">Grafieken 1M–5Y</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li>Open een positie in de tabel voor het detailpaneel met sector, beurs, prestatie, gewicht, waarde en het koersdoel van analisten.</li>
+        <li>Kijk naar de status-kolom: rood/amber/groen vertelt meteen of de koers duur of goedkoop staat t.o.v. het gemiddeld koersdoel.</li>
+        <li>Gebruik de momentum-miniatuur en de MA50/MA200-lijnen op de grafiek als timing-check naast de waardering.</li>
+        <li>De grafiek (1M tot 5Y) toont verder een lineaire trendlijn, een horizontale lijn op de gemiddelde aankoopwaarde, en een horizontale lijn op de gemiddelde analistenconsensus. In <span class="badge-power">POWER</span> worden ook de BUY/SELL-transacties op de koersgrafiek geplot (transacties vanaf het fotomoment 1/1/26).</li>
+      </ol>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Analyse</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: tabblad Analyse — portefeuilletabel met status-kolom en een geopend detailpaneel</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 02 — DIVERSIFICATIE -->
+    <section class="mod" id="diversificatie">
+      <div class="sec-label">Module 02 — Diversificatie <span class="badge-free">FREE</span></div>
+      <h2>Spreiding in drie <em>dimensies</em>.</h2>
+      <p class="sec-intro">Sector, beurs en munt — elk met een donutgrafiek en balkweergave. Zo zie je meteen of je oververtegenwoordigd bent in één sector, beurs of munt, iets wat in een gewone brokertabel makkelijk verborgen blijft.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Sector (GICS)</span><span class="pill">Beurs</span><span class="pill">Munt</span><span class="pill">Live gewichten</span><span class="pill">FX auto-conversie naar EUR</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li>Scan de drie panelen voor concentratierisico — een sector of munt boven 60-70% is meestal een signaal om bij te sturen bij nieuwe aankopen.</li>
+        <li>Alle gewichten herberekenen automatisch bij elke koersupdate — je hoeft niets handmatig te herberekenen na een koersbeweging.</li>
+      </ol>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Diversificatie</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: vier panelen Sector / Beurs / Munt / Actie met donutgrafiek + balken</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 03 — WAARDERING -->
+    <section class="mod" id="waardering">
+      <div class="sec-label">Module 03 — Waardering <span class="badge-free">FREE</span></div>
+      <h2>P/E- en P/B-meters, <em>gefilterd per sector</em>.</h2>
+      <p class="sec-intro">Voor elke positie twee snelheidsmeters: koers/winst (P/E) en koers/boekwaarde (P/B), lopend van groen (goedkoop) naar rood (duur). Momenteel enkel op basis van manuele input — via API volgt toekomstige versies. Filter op sector om appels met appels te vergelijken, of bekijk de hele portefeuille in één keer. Een tweede weergave toont het koerspotentieel per positie op basis van de koersdoelen, manueel of via API.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">P/E per aandeel</span><span class="pill">P/B per aandeel</span><span class="pill">Filter per sector</span><span class="pill">Potentieel-weergave</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li>Filter op sector om te zien welke posities duur staan t.o.v. hun sectorgenoten, niet t.o.v. de hele markt.</li>
+        <li>Schakel naar de Potentieel-weergave voor een gerangschikte staafgrafiek van upside per positie, op basis van de koersdoelen (manueel of automatisch, zie de toggle in de navigatiebalk).</li>
+      </ol>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Waardering</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: P/E- en P/B-meters per aandeel, plus de Potentieel-staafgrafiek</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 04 — MARKTBAROMETERS -->
+    <section class="mod" id="marktbarometers">
+      <div class="sec-label">Module 04 — Marktbarometers <span class="badge-free">FREE</span></div>
+      <h2>Macro in <em>één scherm</em>.</h2>
+      <p class="sec-intro">Energie, edelmetalen, industriële metalen, landbouwgrondstoffen en ETF-proxy's (uranium, lithium, fosfaat, kopermijnen) — elk met een klikbare grafiek (1M/3M/1Y). Inclusief een snelkoppeling naar de CNN Fear &amp; Greed Index.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Energie</span><span class="pill">Edelmetalen</span><span class="pill">Industriële metalen</span><span class="pill">Agri</span><span class="pill">ETF-proxy's</span><span class="pill">Fear &amp; Greed</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li>Klik een grondstof aan om de trendgrafiek te openen — handig als context vóór je een positie in een sector (materialen, energie, mijnbouw) uitbreidt of afbouwt.</li>
+      </ol>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Marktbarometers</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: barometer-knoppenrij + een geopende grondstoffen-grafiek</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 05 — CASHPOSITIE -->
+    <section class="mod" id="cashpositie">
+      <div class="sec-label">Module 05 — Cashpositie <span class="badge-free">FREE</span></div>
+      <h2>Je cashbuffer, <em>per munt</em>.</h2>
+      <p class="sec-intro">Een live snapshot van je cash per munt, rechtstreeks afgeleid uit je meest recente broker-import (Stap 1). Geen apart grootboek bijhouden — het overzicht ververst zodra je opnieuw importeert.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Per munt</span><span class="pill">Geen manuele invoer</span><span class="pill">Ververst bij elke import</span></div>
+      <div class="callout warn"><span class="ic">⚠️</span>Dit is een snapshot, geen doorlopend grootboek — tussentijdse cashbewegingen zie je pas na een nieuwe Stap 1-import.</div>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Cashpositie</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: cashpositie-overzicht per munt</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 06 — EISENHOWER -->
+    <section class="mod" id="eisenhower">
+      <div class="sec-label">Module 06 — Eisenhower Matrix <span class="badge-power">POWER</span></div>
+      <h2>Elk aandeel op zijn <em>juiste plaats</em>.</h2>
+      <p class="sec-intro">De matrix plot elke positie op twee assen: momentum (TA-score, Y-as) tegenover waardering (koers t.o.v. gemiddeld koersdoel, X-as). Vier kwadranten, vier duidelijke acties — automatisch geplot, geen handmatige indeling nodig.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Ideaal — goedkoop + sterk momentum</span><span class="pill">Momentum — duur maar stijgend</span><span class="pill">Waarde — goedkoop, geduld vereist</span><span class="pill">Opvolgen — duur + zwak</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li>Bubbelgrootte = gewicht van de positie — grote bubbels in het rode kwadrant verdienen als eerste aandacht.</li>
+        <li>Klik een bubbel aan om direct naar de positie in de portefeuille te springen.</li>
+        <li>Filter op sector om de matrix te herleiden tot één deel van je portefeuille.</li>
+      </ol>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Eisenhower Matrix</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: volledige matrix met kwadranten en bubbels</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 07 — STERK/ZWAK -->
+    <section class="mod" id="sterkzwak">
+      <div class="sec-label">Module 07 — Sterk / Zwak <span class="badge-free">FREE</span></div>
+      <h2>Ranking op <em>objectieve data</em>.</h2>
+      <p class="sec-intro">Al je posities ingedeeld in vijf krachtzones op basis van hun afstand tot het 52-weeks hoogste koers — van Sterk (80-100%) tot Zeer zwak (0-19%). Automatisch gesorteerd, zonder onderbuikgevoel.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">5 krachtzones</span><span class="pill">52-weeks positie</span><span class="pill">Sector-filter</span><span class="pill">Zone-filter</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li>Posities die naar Zwak of Zeer zwak zakken zijn de eerste kandidaten om te herevalueren — verlies je momentum om een fundamentele reden, of is het ruis?</li>
+      </ol>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Sterk/Zwak</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: vijf krachtzones met posities per zone</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 08 — ORDERS -->
+    <section class="mod" id="orders">
+      <div class="sec-label">Module 08 — Orders <span class="badge-free">FREE</span></div>
+      <h2>Koop- &amp; verkoopsignalen, <em>op het juiste moment</em>.</h2>
+      <p class="sec-intro">Geef per positie een limiet- en/of stopprijs mee. Zodra de koers binnen 5% van die triggerprijs komt, verschijnt de positie automatisch in deze tab — met upside, TA-score en actie-advies erbij. Geen koersen meer handmatig opvolgen.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Koopsignaal (limiet)</span><span class="pill">Verkoopsignaal (stop)</span><span class="pill">5% drempel</span><span class="pill">Automatisch gefilterd</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li>Zet een limiet- en stopprijs op de posities waar je actief in bij- of afbouwt.</li>
+        <li>Controleer deze tab bij elk bezoek — alleen posities die dicht bij hun trigger zitten worden getoond, de rest blijft eruit gefilterd.</li>
+      </ol>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Orders</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: order-kaart met limiet, upside en TA-score</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 09 — SIGNALEN -->
+    <section class="mod" id="signalen">
+      <div class="sec-label">Module 09 — Signalen <span class="badge-free">FREE</span></div>
+      <h2>Trendbreuken zie je <em>nooit meer over het hoofd</em>.</h2>
+      <p class="sec-intro">Elke keer dat de koers van een positie de 50- of 200-daagse gemiddelde lijn kruist (Golden Cross / Death Cross), verschijnt dat hier per positie. Filterbaar op periode (alles / 12 maanden / 3 maanden) en doorzoekbaar op naam of ticker.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">MA50/MA200-kruisingen</span><span class="pill">Periode-filter</span><span class="pill">Zoekfunctie</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li>Beperk de periode tot 3 maanden voor een snel overzicht van recente trendbreuken die om actie vragen.</li>
+      </ol>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Signalen</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: signalen-grid met MA50/MA200-doorbraken per positie</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 10 — MEERWAARDEBELASTING -->
+    <section class="mod" id="meerwaarde">
+      <div class="sec-label">Module 10 — Meerwaardebelasting <span class="badge-power">POWER</span></div>
+      <h2>De Belgische meerwaardebelasting, <em>automatisch berekend</em>.</h2>
+      <p class="sec-intro">depaFIN reconstrueert je gerealiseerde meerwaarde voor 2026 volgens het wettelijk tweeledig poolsysteem: Pool 1 (alles gekocht vóór 1/1/2026, gewogen gemiddelde, eerst uitgeput) en Pool 2 (alles vanaf 1/1/2026, FIFO). Geen spreadsheet-gepuzzel meer bij de aangifte.<br>Je leest er meer over in de specifieke handleiding.<br><a href="https://app.depafin.be/handleiding-meerwaardebelasting.html" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan-dim);font-family:var(--mono);font-size:0.78rem">→ depaFIN — Handleiding Meerwaardebelasting</a></p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Pool 1 — gewogen gemiddelde</span><span class="pill">Pool 2 — FIFO</span><span class="pill">Automatische reconciliatie</span><span class="pill">Werkt over meerdere brokers</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li><strong>Stap 1:</strong> importeer je live broker-export (legt ISIN en brokernaam vast als stabiele velden).</li>
+        <li><strong>Stap 2:</strong> importeer je fotomoment-PDF van 31/12/2025 (je MiFID-jaaroverzicht) — dit zet de startbasis voor Pool 1.</li>
+        <li><strong>Stap 3:</strong> importeer je cashmovements-Excel van 2026 — depaFIN matcht transacties automatisch en waarschuwt bij afwijkingen tussen berekend en werkelijk aantal.</li>
+        <li>Klik op "Bereken meerwaarde 2026" voor het resultaat, opgesplitst per pool.</li>
+      </ol>
+      <div class="callout warn"><span class="ic">⚠️</span>Bij posities via meerdere brokers is het combineren van je volledige aan- en verkoophistorie (over brokers heen) wettelijk vereist voor een correcte berekening — depaFIN herkent dit automatisch via ISIN.</div>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Meerwaardebelasting</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: resultaat van de meerwaardeberekening, per pool</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 11 — FISCALE PLANNING -->
+    <section class="mod" id="fiscaleplanning">
+      <div class="sec-label">Module 11 — Fiscale Planning <span class="badge-power">POWER</span></div>
+      <h2>Verlies compenseren, <em>vóór het jaareinde</em>.</h2>
+      <p class="sec-intro">Tax-loss harvesting op basis van je eigen portefeuille: depaFIN toont welke posities momenteel op ongerealiseerd verlies staan, en wat verkopen ervan zou opleveren tegenover je jaarlijkse vrijstelling. depaFIN geeft vrijblijvend een TOP 5, op basis van TA.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Ongerealiseerde verliezen</span><span class="pill">Instelbare vrijstelling</span><span class="pill">Directe besparingsimpact</span></div>
+      <h3>Hoe je dit gebruikt</h3>
+      <ol class="steps">
+        <li>Pas het vrijstellingsbedrag aan (standaard €10.000/persoon — verhoog het bij een gehuwde vrijstelling of indexatie).</li>
+        <li>Bekijk welke verliesposities je vóór jaareinde zou kunnen realiseren om je belastbare meerwaarde te drukken.</li>
+      </ol>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Fiscale Planning</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: lijst van verliesposities met besparingsimpact</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 12 — KOSTEN & RENDEMENT -->
+    <section class="mod" id="kostenrendement">
+      <div class="sec-label">Module 12 — Kosten &amp; Rendement <span class="badge-power">POWER</span></div>
+      <h2>Wat kosten je <em>écht kosten</em>.</h2>
+      <p class="sec-intro">Transactiekosten en dividenden naast elkaar, in EUR — met de historische wisselkoers per transactie en de marktwaarde aan actuele koers, dezelfde conventie als het Resultaat/Rendement bovenaan de portefeuille. Zo zie je het reële effect van kosten op je nettorendement.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Transactiekosten</span><span class="pill">Dividenden</span><span class="pill">Kosten-impact op rendement</span><span class="pill">Historische FX per transactie</span></div>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Kosten &amp; Rendement</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: overzicht kosten en dividenden per positie/portefeuille</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- 13 — CASHFLOW & RENDEMENT -->
+    <section class="mod" id="cashflowrendement">
+      <div class="sec-label">Module 13 — Cashflow &amp; Rendement <span class="badge-power">POWER</span></div>
+      <h2>Rendement <em>zonder vertekening</em> door stortingen.</h2>
+      <p class="sec-intro">Gereconstrueerd uit je volledige transactiegeschiedenis plus historische koersen en wisselkoersen. Onderscheidt je werkelijke marktrendement van louter nieuwe inleg — iets wat een simpele "waarde nu vs. waarde toen"-vergelijking niet kan.</p>
+      <h3>Wat je eraan hebt</h3>
+      <div class="pill-list"><span class="pill">Geld-gewogen rendement</span><span class="pill">Onderscheid inleg vs. rendement</span><span class="pill">Historische koersen &amp; FX</span></div>
+      <div class="callout"><span class="ic">ℹ️</span>Geen live grootboek — klik op "Bereken" na elke nieuwe import om de cijfers te verversen.</div>
+      <div class="app-shell">
+        <div class="app-topbar"><div class="app-dot" style="background:#e05c5c"></div><div class="app-dot" style="background:#f0a500"></div><div class="app-dot" style="background:#2ecc8a"></div><div class="app-title"><strong>depaFIN</strong> · Cashflow &amp; Rendement</div></div>
+        <div class="shot"><div class="cam">📸</div><div class="lbl">Screenshot: cashflow- en rendementsoverzicht 2026</div></div>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <!-- ABONNEMENT -->
+    <section class="mod" id="abonnement">
+      <div class="sec-label">Abonnement</div>
+      <h2>Free of <em style="color:var(--green)">Power</em>.</h2>
+      <p class="sec-intro">depaFIN start altijd gratis. Je importeert je portefeuille, doorloopt Analyse, Diversificatie, Waardering, Marktbarometers, Cashpositie, Sterk/Zwak, Orders en Signalen — zonder kosten, zonder tijdslimiet, tot 15 posities. Wil je verder — meer posities, of de fiscale en portefeuille-optimalisatie-modules — dan stap je over naar <span style="color:var(--green)">Power</span>. Je schakelt over wanneer je er klaar voor bent; er loopt geen verplichting mee vanaf de gratis laag.</p>
+      <h3>Free</h3>
+      <div class="pill-list"><span class="pill">Tot 15 posities</span><span class="pill">8 kernmodules</span><span class="pill">Geen tijdslimiet</span><span class="pill">Geen kredietkaart nodig</span></div>
+      <h3 style="color:var(--green)">Power</h3>
+      <div class="pill-list"><span class="pill">Onbeperkt aantal posities</span><span class="pill">Eisenhower Matrix</span><span class="pill">Meerwaardebelasting</span><span class="pill">Fiscale Planning</span><span class="pill">Kosten &amp; Rendement</span><span class="pill">Cashflow &amp; Rendement</span><span class="pill">14 dagen gratis proefperiode</span></div>
+      <p class="sec-intro">Al de displays hierboven, en de printscreens, kan je zelf controleren via een "voorbeeldportfolio", zichtbaar na registratie en aanmelden. Die kan je op eigen tempo nazien, en daarbij de verschillende functionaliteiten proberen, zonder druk of haast. Je kan zelf posities toevoegen, en/of posities verwijderen. Probeer zeker ook de meerwaardebelastingsimulatie en tax-loss harvesting.</p>
+      <p class="sec-intro">Ben je tevreden: vertel het verder! Heb je feedback of tips: laat het weten via <a href="mailto:info@depafin.be" style="color:var(--cyan);text-decoration:none">info@depafin.be</a>.</p>
+      <p class="sec-intro"><strong style="color:var(--white)">Prijzen 2026:</strong><br>Free: 0 euro.<br><span style="color:var(--green)">Power</span>: 149 euro/jaar incl. BTW. Betaling via factuur die wordt nagestuurd.<br>Er loopt een gratis trial op <span style="color:var(--green)">Power</span> t.e.m. 31/10/26.</p>
+    </section>
+
+    <hr class="div">
+
+    <!-- DISCLAIMER -->
+    <section class="mod" id="disclaimer">
+      <div class="sec-label">Juridisch</div>
+      <h2>Disclaimer</h2>
+      <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-bottom:24px">Laatst bijgewerkt — augustus 2026</div>
+
+      <div class="warn-box">
+        <div class="warn-label">⚠ Geen beleggingsadvies</div>
+        <p>depaFIN is een analysehulpmiddel en geeft geen beleggingsadvies. Alle informatie, berekeningen, scores en rapporten gegenereerd door depaFIN (inclusief waarderingen en technische analyse) zijn uitsluitend bedoeld ter ondersteuning van je eigen besluitvorming en mogen nooit als financieel of beleggingsadvies worden geïnterpreteerd.</p>
+      </div>
+
+      <h3>Eigen verantwoordelijkheid</h3>
+      <p class="disc-p">Het gebruik van depaFIN gebeurt volledig op eigen risico. Beleggen in aandelen, ETF's en andere financiële instrumenten brengt altijd risico's met zich mee, inclusief het risico op (gedeeltelijk) verlies van ingelegd kapitaal. De gebruiker blijft te allen tijde zelf verantwoordelijk voor zijn of haar beleggingsbeslissingen.</p>
+      <p class="disc-p">depaFIN en de auteur ervan aanvaarden geen enkele aansprakelijkheid voor verliezen, schade of gemiste winsten die voortvloeien uit het gebruik van de tool of het volgen van de daarin weergegeven analyses.</p>
+
+      <h3>Nauwkeurigheid van gegevens</h3>
+      <p class="disc-p">depaFIN haalt koersen en fundamentele data op via externe bronnen. Hoewel deze gegevens met zorg worden verwerkt, kan de juistheid, volledigheid of actualiteit ervan niet worden gegarandeerd. Koersdoelen en technische scores zijn modelmatige inschattingen op basis van aannames en historische data — geen voorspellingen van toekomstige koersontwikkeling.</p>
+
+      <h3>Content</h3>
+      <p class="disc-p">Rapporten en analyses die worden gegenereerd binnen depaFIN zijn ondersteunend en kunnen onnauwkeurigheden bevatten. Controleer steeds zelf de onderliggende cijfers en aannames voor je een beslissing neemt.</p>
+
+      <h3>Copyright</h3>
+      <div class="copy-box">
+        <p>Alle inhoud, broncode, ontwerp, methodologie en functionaliteit van depaFIN zijn eigendom van Lieven de Paepe en worden beschermd door het auteursrecht. Het is niet toegestaan om depaFIN, of delen ervan (inclusief broncode, DCF-methodologie, ontwerp of merknaam), te kopiëren, herdistribueren, doorverkopen of commercieel te exploiteren zonder voorafgaande schriftelijke toestemming.</p>
+        <p>© 2026 Lieven de Paepe — depaFIN. Alle rechten voorbehouden.</p>
+      </div>
+
+      <h3>Contact</h3>
+      <p class="disc-p">Vragen over deze disclaimer of over depaFIN kan je richten aan <a href="mailto:info@depafin.be" style="color:var(--cyan);text-decoration:none">info@depafin.be</a>.</p>
+    </section>
+
+    <div class="foot">depaFIN — Handleiding · terug naar boven: <a href="#top" style="color:var(--cyan)">↑ #top</a></div>
+
+  </main>
+</div>
+</body>
+</html>
