@@ -58,7 +58,7 @@
     background:radial-gradient(circle,rgba(40,217,168,0.09) 0%,rgba(40,217,168,0) 70%);
     pointer-events:none;
   }
-  .hero-inner{max-width:680px;}
+  .hero-inner{max-width:680px;margin-left:auto;text-align:right;}
   .eyebrow{
     display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--green);
     text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;
@@ -68,10 +68,10 @@
   .hero h1 .accent{color:var(--green);}
   .hero-sub{font-size:16px;font-weight:600;color:var(--text);margin-bottom:10px;}
   .hero-body{font-size:15px;color:var(--text-dim);margin-bottom:22px;}
-  .hero-checks{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:9px;}
-  .hero-checks li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--text);}
+  .hero-checks{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:9px;align-items:flex-end;}
+  .hero-checks li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--text);flex-direction:row-reverse;text-align:right;}
   .hero-checks svg{flex:none;margin-top:2px;}
-  .cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+  .cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
   .btn-primary{
     background:var(--green);color:#08130F;padding:11px 20px;border-radius:8px;
     font-size:14.5px;font-weight:700;display:inline-block;transition:filter .15s, transform .15s;
@@ -86,7 +86,7 @@
   .founder-inner{display:flex;gap:22px;align-items:flex-start;}
   @media(max-width:640px){.founder-inner{flex-direction:column;align-items:center;text-align:center;}}
   .founder-photo{
-    flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;
+    flex:none;width:128px;height:128px;border-radius:50%;overflow:hidden;
     border:1px solid var(--border);background:var(--surface-2);
     display:flex;align-items:center;justify-content:center;color:var(--text-faint);
   }
@@ -213,7 +213,7 @@
       </div>
       <div class="founder-text">
         <div class="kicker">Waarom we dit bouwden</div>
-        <p>We zijn zelf particulier belegger. Zoals zovelen: een Excel en veel data verspreid over diverse platformen. We wilden één plek waar we in tien seconden zagen wat telde — spreiding, waardering, signalen, TA, cashflow — zonder het rekenwerk zelf te doen. Met de meerwaardebelasting erbij: nog méér rekenwerk. Sinds mei 2026 hebben we zelf alle data omgezet naar één platform, en een koppeling gelegd naar dataproviders. Dat werd depaFIN. Omdat we alles zelf hebben gedaan, is de basis ook volledig gratis. Neem gerust een kijkje — er is ook een meer uitgeschreven <a href="handleiding.html">handleiding</a>, en <a href="https://app.depafin.be" target="_blank" rel="noopener">de app</a> zelf natuurlijk.</p>
+        <p>We zijn zelf particulier belegger. Zoals zovelen: een Excel en veel data verspreid over diverse platformen. We wilden één plek waar we in tien seconden zagen wat telde — spreiding, waardering, signalen, TA, cashflow — zonder het rekenwerk zelf te doen. Met de meerwaardebelasting erbij: nog méér rekenwerk. Sinds mei 2026 hebben we zelf alle data omgezet naar één platform, en een koppeling gelegd naar dataproviders. Dat werd depaFIN. Omdat we alles zelf hebben gedaan, is de basis ook volledig gratis.<br><br>Neem gerust een kijkje — er is ook een meer uitgeschreven <a href="handleiding.html">handleiding</a>, en <a href="https://app.depafin.be" target="_blank" rel="noopener">de app</a> zelf natuurlijk.<br><br>Ben je tevreden: vertel het verder. Heb je tips, of ontbreek je iets? Laat het ons weten via <a href="mailto:info@depafin.be">info@depafin.be</a>. Bedankt!</p>
         <div class="founder-sign">— Lieven de Paepe &amp; Kristine Bourgonjon, oprichters</div>
       </div>
     </div>
