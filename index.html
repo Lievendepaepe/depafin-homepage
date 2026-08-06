@@ -81,6 +81,22 @@
   .cta-link{font-size:13.5px;color:var(--text-dim);font-weight:600;border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .15s,border-color .15s;}
   .cta-link:hover{color:var(--green);border-color:var(--green);}
 
+  /* ---------- founder note ---------- */
+  .founder-note{background:var(--surface);border-bottom:1px solid var(--border-soft);padding:28px 0;}
+  .founder-inner{display:flex;gap:22px;align-items:flex-start;}
+  @media(max-width:640px){.founder-inner{flex-direction:column;align-items:center;text-align:center;}}
+  .founder-photo{
+    flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;
+    border:1px solid var(--border);background:var(--surface-2);
+    display:flex;align-items:center;justify-content:center;color:var(--text-faint);
+  }
+  .founder-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .founder-text .kicker{margin-bottom:6px;}
+  .founder-text p{font-size:14px;color:var(--text-dim);margin:0 0 8px;max-width:760px;}
+  .founder-text .founder-sign{font-size:13px;color:var(--text-faint);font-weight:500;}
+  .founder-text a{color:var(--green);border-bottom:1px solid transparent;}
+  .founder-text a:hover{border-color:var(--green);}
+
   /* ---------- section shared ---------- */
   section{padding:52px 0;}
   .section-border{border-top:1px solid var(--border-soft);}
@@ -188,6 +204,20 @@
 </header>
 
 <main>
+
+  <!-- FOUNDER NOTE -->
+  <section class="founder-note">
+    <div class="wrap founder-inner">
+      <div class="founder-photo">
+        <img src="founder.jpg" alt="Lieven de Paepe &amp; Kristine Bourgonjon">
+      </div>
+      <div class="founder-text">
+        <div class="kicker">Waarom we dit bouwden</div>
+        <p>We zijn zelf particulier belegger. Zoals zovelen: een Excel en veel data verspreid over diverse platformen. We wilden één plek waar we in tien seconden zagen wat telde — spreiding, waardering, signalen, TA, cashflow — zonder het rekenwerk zelf te doen. Met de meerwaardebelasting erbij: nog méér rekenwerk. Sinds mei 2026 hebben we zelf alle data omgezet naar één platform, en een koppeling gelegd naar dataproviders. Dat werd depaFIN. Omdat we alles zelf hebben gedaan, is de basis ook volledig gratis. Neem gerust een kijkje — er is ook een meer uitgeschreven <a href="handleiding.html">handleiding</a>, en <a href="https://app.depafin.be" target="_blank" rel="noopener">de app</a> zelf natuurlijk.</p>
+        <div class="founder-sign">— Lieven de Paepe &amp; Kristine Bourgonjon, oprichters</div>
+      </div>
+    </div>
+  </section>
 
   <!-- HERO -->
   <section class="hero">
